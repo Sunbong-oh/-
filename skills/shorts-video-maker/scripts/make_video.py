@@ -49,7 +49,8 @@ THEMES = {
     "light":  dict(bg=("#F8F7F4", "#ECEAE4"), text="#1A1A1A", sub="#4A4A4A", accent="#FF5A36",
                    card="#FFFFFF", muted="#8A8A8A", accent_text="#FFFFFF"),
     "kb":     dict(bg=("#FAF8F3", "#F3EFE4"), text="#3D3A35", sub="#5E5A53", accent="#F2A900",
-                   card="#FFFFFF", muted="#8C877D", accent_text="#3D3A35", band="#3D3A35"),
+                   card="#FFFFFF", muted="#8C877D", accent_text="#3D3A35", band="#3D3A35",
+                   up="#D7263D", down="#1F5FCC", finance=True),
     "navy":   dict(bg=("#0B1F3A", "#14305A"), text="#FFFFFF", sub="#C5D3E8", accent="#4FC3F7",
                    card="#1B3A66", muted="#8FA6C6", accent_text="#0B1F3A"),
     "pastel": dict(bg=("#FFF1F5", "#F1E8FF"), text="#4A2C5A", sub="#6E5480", accent="#FF6FA5",
@@ -158,7 +159,8 @@ def parse_rich(text):
 
 
 def plain(text):
-    return strip_emoji(re.sub(r"\*\*(.+?)\*\*", r"\1", text or ""))
+    text = re.sub(r"</?(en|ko|ja|zh)>", "", text or "")
+    return strip_emoji(re.sub(r"\*\*(.+?)\*\*", r"\1", text))
 
 
 def hex_rgb(h, a=255):
@@ -305,10 +307,34 @@ def vis_len(s):
     return len(re.sub(r"\s|\*\*", "", s))
 
 
+LANG_TAG = re.compile(r"<(en|ko|ja|zh)>(.*?)</\1>", re.S)
+
+
 def tts_clean(s):
-    s = plain(s)
+    """Text for the voice: drop **markers** and emoji, keep <en>..</en> language tags."""
+    s = strip_emoji(re.sub(r"\*\*(.+?)\*\*", r"\1", s or ""))
     s = s.replace("~", " ").replace("·", ", ")
     return re.sub(r"\s+", " ", s).strip()
+
+
+def split_lang(text, default="ko"):
+    """'사과는 <en>apple</en>!' -> [('ko','사과는'), ('en','apple'), ('ko','!')]"""
+    out, pos = [], 0
+    for m in LANG_TAG.finditer(text):
+        if text[pos:m.start()].strip():
+            out.append((default, text[pos:m.start()].strip()))
+        out.append((m.group(1), m.group(2).strip()))
+        pos = m.end()
+    if text[pos:].strip():
+        out.append((default, text[pos:].strip()))
+    # punctuation-only pieces are not worth a TTS call; glue them to the previous piece
+    merged = []
+    for lang, t in out:
+        if merged and not re.search(r"[0-9A-Za-z\u3131-\uD79D\u3040-\u30FF\u4E00-\u9FFF]", t):
+            merged[-1] = (merged[-1][0], merged[-1][1] + t)
+        else:
+            merged.append((lang, t))
+    return merged
 
 
 # --------------------------------------------------------------------------- TTS
@@ -321,14 +347,43 @@ def ffprobe_duration(path):
         return 0.0
 
 
+def _edge_network_setup():
+    """edge-tts verifies TLS against certifi's bundle and ignores HTTPS_PROXY. Behind a corporate or
+    sandbox proxy that re-signs TLS, point it at the system CA bundle the environment advertises and
+    hand it the proxy explicitly. Verification stays on."""
+    ca = os.environ.get("SSL_CERT_FILE") or os.environ.get("REQUESTS_CA_BUNDLE")
+    if ca and os.path.exists(ca):
+        try:
+            import certifi
+            certifi.where = lambda: ca
+        except ImportError:
+            pass
+    return os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or None
+
+
 def tts_edge(text, out, voice, rate, pitch):
+    """Returns word timings [(start, end, text)] in seconds."""
+    proxy = _edge_network_setup()
     import edge_tts  # noqa
+    words = []
+
     async def run():
-        comm = edge_tts.Communicate(text, voice=voice, rate=rate, pitch=pitch)
-        await comm.save(str(out))
-    asyncio.run(asyncio.wait_for(run(), timeout=60))
+        kw = dict(voice=voice, rate=rate, pitch=pitch)
+        try:
+            comm = edge_tts.Communicate(text, proxy=proxy, boundary="WordBoundary", **kw)
+        except TypeError:  # older edge-tts without these arguments
+            comm = edge_tts.Communicate(text, **kw)
+        with open(out, "wb") as f:
+            async for ch in comm.stream():
+                if ch["type"] == "audio":
+                    f.write(ch["data"])
+                elif ch["type"] == "WordBoundary":
+                    st = ch["offset"] / 1e7
+                    words.append((st, st + ch["duration"] / 1e7, ch["text"]))
+    asyncio.run(asyncio.wait_for(run(), timeout=90))
     if not out.exists() or out.stat().st_size < 1000:
         raise RuntimeError("edge-tts produced no audio")
+    return words
 
 
 def tts_gtts(text, out, lang, speed):
@@ -338,37 +393,93 @@ def tts_gtts(text, out, lang, speed):
     filt = f"atempo={speed}" if abs(speed - 1.0) > 0.01 else "anull"
     run_ff(["-i", str(raw), "-af", filt, "-ar", "44100", "-ac", "1", str(out)])
     raw.unlink(missing_ok=True)
+    return []
+
+
+DEFAULT_VOICES = {"ko": "ko-KR-SunHiNeural", "en": "en-US-AnaNeural", "ja": "ja-JP-NanamiNeural",
+                  "zh": "zh-CN-XiaoxiaoNeural"}
 
 
 class TTS:
     def __init__(self, cfg, disabled=False):
         self.engine_pref = "none" if disabled else (cfg.get("engine") or "auto")
-        self.voice = cfg.get("name") or "ko-KR-SunHiNeural"
+        self.lang = cfg.get("lang") or "ko"
+        self.voices = dict(DEFAULT_VOICES)
+        self.voices[self.lang] = cfg.get("name") or DEFAULT_VOICES.get(self.lang, DEFAULT_VOICES["ko"])
+        self.voices.update(cfg.get("voices") or {})   # e.g. {"en": "en-US-GuyNeural"}
         self.rate = cfg.get("rate") or "+8%"
         self.pitch = cfg.get("pitch") or "+0Hz"
-        self.lang = cfg.get("lang") or "ko"
-        self.gtts_speed = float(cfg.get("gtts_speed") or 1.2)
+        self.gtts_speed = float(cfg.get("gtts_speed") or 1.25)
         self.used = None
         self.dead = set()
 
-    def synth(self, text, out):
+    def _one(self, lang, text, out):
         order = {"auto": ["edge", "gtts"], "edge": ["edge", "gtts"], "gtts": ["gtts"], "none": []}
         for eng in order.get(self.engine_pref, ["edge", "gtts"]):
             if eng in self.dead:
                 continue
             try:
                 if eng == "edge":
-                    tts_edge(text, out, self.voice, self.rate, self.pitch)
+                    words = tts_edge(text, out, self.voices.get(lang, self.voices[self.lang]),
+                                     self.rate, self.pitch)
                 else:
-                    tts_gtts(text, out, self.lang, self.gtts_speed)
+                    words = tts_gtts(text, out, lang, self.gtts_speed)
                 if self.used and self.used != eng:
                     WARNINGS.append(f"TTS engine switched mid-video: {self.used} -> {eng}")
                 self.used = self.used or eng
-                return ffprobe_duration(out)
+                return ffprobe_duration(out), words
             except Exception as e:
                 self.dead.add(eng)
                 WARNINGS.append(f"TTS engine '{eng}' failed: {type(e).__name__}: {str(e)[:160]}")
+        return None, []
+
+    def synth(self, text, out):
+        """Synthesize text (may contain <en>..</en> parts, each spoken by that language's voice).
+        Returns (duration, word_timings) or (None, [])."""
+        parts = split_lang(text, self.lang)
+        if len(parts) <= 1:
+            return self._one(parts[0][0] if parts else self.lang, parts[0][1] if parts else text, out)
+        files, words, t = [], [], 0.0
+        gap = 0.12
+        for k, (lang, seg) in enumerate(parts):
+            f = out.with_name(f"{out.stem}_p{k:02d}.mp3")
+            d, w = self._one(lang, seg, f)
+            if d is None:
+                return None, []
+            files.append(f)
+            words += [(s + t, e + t, x) for s, e, x in w]
+            t += d + gap
+        lst = out.with_suffix(".txt")
+        sil = out.with_name("gap.wav")
+        run_ff(["-f", "lavfi", "-t", f"{gap}", "-i", "anullsrc=r=24000:cl=mono", str(sil)])
+        lst.write_text("".join(f"file '{f}'\nfile '{sil}'\n" for f in files))
+        run_ff(["-f", "concat", "-safe", "0", "-i", str(lst), "-ar", "24000", "-ac", "1", str(out)])
+        return ffprobe_duration(out), words
+
+
+def _key(s):
+    return re.sub(r"[^0-9A-Za-z\u3131-\uD79D\u3040-\u30FF\u4E00-\u9FFF]", "", plain(s))
+
+
+def align_chunks(chunks, words):
+    """Caption start times from TTS word timings. Returns None when the spoken words don't match the
+    caption text closely enough (e.g. tts_text spells numbers differently) -> proportional fallback."""
+    if not words or not chunks:
         return None
+    clen = [len(_key(c)) for c in chunks]
+    wlen = [len(_key(w[2])) for w in words]
+    if sum(clen) == 0 or abs(sum(wlen) - sum(clen)) > 0.12 * sum(clen):
+        return None
+    starts, wi, consumed, target = [], 0, 0, 0
+    for n in clen:
+        if wi >= len(words):
+            return None
+        starts.append(words[wi][0])
+        target += n
+        while wi < len(words) and consumed + wlen[wi] <= target + 1:
+            consumed += wlen[wi]
+            wi += 1
+    return starts
 
 
 # --------------------------------------------------------------------------- rendering
@@ -532,7 +643,13 @@ def render_foreground(scene, theme, meta, base_dir, idx, total):
             vw = vf.getlength(val)
             if vw > SAFE_W:
                 vf = font(int(200 * SAFE_W / vw * 0.95), 900); vw = vf.getlength(val)
-            d.text(((W - vw) / 2, yy), val, font=vf, fill=T["accent"])
+            # Korean market convention: rise = red, fall = blue. Explicit via "trend": "up"/"down"
+            # (any theme); detected from a leading +/- sign automatically on the kb theme.
+            trend = scene.get("trend")
+            if trend is None and theme_is_finance(T):
+                trend = "up" if re.match(r"^[+▲↑]", val) else "down" if re.match(r"^[-−▼↓]", val) else None
+            vcol = {"up": T.get("up", "#E0322B"), "down": T.get("down", "#1F5FCC")}.get(trend, T["accent"])
+            d.text(((W - vw) / 2, yy), val, font=vf, fill=vcol)
             draw_rich(d, lab, (MARGIN_X, yy + asc + desc + 30), lf, SAFE_W, T["text"], hl_color,
                       align="center", max_lines=3)
         elif stype == "image":
@@ -592,6 +709,10 @@ def render_foreground(scene, theme, meta, base_dir, idx, total):
         draw_rich(d, [(strip_emoji(scene["disclaimer"]), False)], (MARGIN_X, 1560), font(28, 400),
                   SAFE_W, T["muted"], hl_color, align="center", max_lines=6, line_gap=1.4)
     return fg
+
+
+def theme_is_finance(T):
+    return T.get("finance", False)
 
 
 def render_caption(chunk, theme):
@@ -723,20 +844,21 @@ def main():
     for i, sc in enumerate(scenes, 1):
         narration = sc.get("narration", "")
         spoken = tts_clean(sc.get("tts_text") or narration)
-        audio, a_dur = None, None
+        audio, a_dur, words = None, None, []
         if spoken and not args.frames_only:
             apath = work / f"voice_{i:02d}.mp3"
-            a_dur = tts.synth(spoken, apath)
+            a_dur, words = tts.synth(spoken, apath)
             if a_dur:
                 audio = apath
         if a_dur is None:  # silent: estimate reading time (~6.5 Korean chars/sec)
             a_dur = max(1.5, vis_len(plain(narration)) / 6.5) if narration else 0
         dur = max(float(sc.get("min_duration") or 0), LEAD + a_dur + TAIL, 2.0)
-        plan.append(dict(scene=sc, audio=audio, a_dur=a_dur, dur=dur))
+        plan.append(dict(scene=sc, audio=audio, a_dur=a_dur, dur=dur, words=words))
     total = sum(p["dur"] for p in plan)
 
     # pass 2: images + clips
     clips, srt, t = [], [], 0.0
+    timing_modes = []
     body_idx = 0
     for i, p in enumerate(plan, 1):
         sc = p["scene"]
@@ -747,23 +869,36 @@ def main():
         bg_png, fg_png = work / f"bg_{i:02d}.png", work / f"fg_{i:02d}.png"
         bg.save(bg_png); fg.save(fg_png)
 
-        chunks = chunk_narration(sc.get("narration", "")) if sc.get("captions", True) else []
-        weights = [max(vis_len(c), 1) + 2 for c in chunks]  # +2 approximates pauses between chunks
-        caps, cur = [], LEAD
-        for k, (c, w) in enumerate(zip(chunks, weights)):
-            seg = p["a_dur"] * w / sum(weights)
-            end = cur + seg if k < len(chunks) - 1 else p["dur"] - 0.05
+        cap_text = re.sub(r"</?(en|ko|ja|zh)>", "", sc.get("narration", ""))
+        chunks = chunk_narration(cap_text) if sc.get("captions", True) else []
+        # caption start times: exact word timings from edge-tts when they match the caption text,
+        # otherwise proportional to character count (+2 approximates the pause between chunks)
+        starts = align_chunks(chunks, p["words"])
+        if starts:
+            starts = [LEAD + x for x in starts]
+            timing_modes.append("word")
+        else:
+            weights = [max(vis_len(c), 1) + 2 for c in chunks]
+            starts, cur = [], LEAD
+            for w in weights:
+                starts.append(cur)
+                cur += p["a_dur"] * w / sum(weights)
+            if chunks:
+                timing_modes.append("proportional")
+        caps = []
+        for k, c in enumerate(chunks):
+            st = starts[k]
+            end = starts[k + 1] if k < len(chunks) - 1 else p["dur"] - 0.05
             png = work / f"cap_{i:02d}_{k:02d}.png"
             render_caption(c, theme).save(png)
-            caps.append((png, cur, end))
-            srt.append((t + cur, t + min(end, LEAD + p["a_dur"] + 0.3), plain(c).rstrip(".,")))
-            cur += seg
+            caps.append((png, st, end))
+            srt.append((t + st, t + min(end, LEAD + p["a_dur"] + 0.3), plain(c).rstrip(".,")))
 
         still = Image.alpha_composite(bg.convert("RGBA"), fg)
         if caps:
             still = Image.alpha_composite(still, Image.open(caps[0][0]))
         still.convert("RGB").save(out / "frames" / f"scene_{i:02d}.png")
-        if i == 1:
+        if i == int(sb.get("thumbnail_scene", 1)):
             Image.alpha_composite(bg.convert("RGBA"), fg).convert("RGB").save(out / "thumbnail.png")
 
         if not args.frames_only:
@@ -801,6 +936,8 @@ def main():
         "duration_sec": round(total, 2),
         "tts_engine": tts.used or "none (silent, captions only)",
         "theme": theme_name,
+        "caption_timing": ("word-level" if timing_modes and all(m == "word" for m in timing_modes)
+                           else "proportional" if "word" not in timing_modes else "mixed"),
         "scenes": [{"type": p["scene"].get("type"), "duration": round(p["dur"], 2)} for p in plan],
         "warnings": WARNINGS,
     }

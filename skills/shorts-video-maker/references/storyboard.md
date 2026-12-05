@@ -15,18 +15,29 @@
 | `bgm` | — | 배경음악 파일 경로 (사용자가 준 파일, 또는 저작권 문제 없는 파일만) |
 | `bgm_volume` | `0.12` | 배경음악 크기. 0.08~0.15 권장 |
 | `motion` | `true` | 사진 배경 장면에 천천히 확대/축소 효과 |
+| `thumbnail_scene` | `1` | `thumbnail.png`로 쓸 장면 번호 (사진·캐릭터가 있는 장면이 더 눈길을 끌면 그 번호) |
 | `scenes` | — | 장면 배열 (필수) |
 
 ### 음성 (`voice`)
 
 ```json
-{"engine": "auto", "name": "ko-KR-SunHiNeural", "rate": "+8%", "gtts_speed": 1.2}
+{"engine": "auto", "name": "ko-KR-SunHiNeural", "rate": "+8%", "voices": {"en": "en-US-AnaNeural"}}
 ```
 
 - `engine`: `auto`(edge → gTTS 순서로 시도), `edge`, `gtts`, `none`(무음+자막)
 - `name`: edge-tts 목소리. 한국어: `ko-KR-SunHiNeural`(여성, 밝음), `ko-KR-InJoonNeural`(남성, 차분), `ko-KR-HyunsuMultilingualNeural`(남성). 영어: `en-US-AriaNeural`, `en-US-GuyNeural` 등
 - `rate`: edge 말하기 속도. 쇼츠는 `+5%`~`+15%`가 자연스러움
-- `lang`, `gtts_speed`: gTTS용 언어 코드와 재생 속도 배수 (gTTS 한국어는 느려서 1.2배 기본)
+- `pitch`: 음높이. 예: `+8Hz` (아이용으로 살짝 밝게)
+- `voices`: 다른 언어 구간에 쓸 목소리. 기본 `en`: `en-US-AnaNeural`(아이 목소리), 어른 목소리는 `en-US-AriaNeural`(여)·`en-US-GuyNeural`(남)
+- `lang`, `gtts_speed`: 기본 언어 코드와 gTTS 재생 속도 배수 (gTTS 한국어는 느려서 1.25배 기본)
+
+### 다른 언어 섞기: `<en>...</en>`
+
+내레이션 안에서 `<en>apple</en>`처럼 감싼 부분은 영어 목소리가 읽는다. 한국어 목소리가 영어 단어를 읽으면 한국식 발음이 되므로, 영어 단어·문장을 정확히 들려줘야 하는 영상(영어 학습, 외국 브랜드명 등)에는 꼭 쓴다. 자막에는 태그 없이 `apple`로 나온다. `ja`, `zh`도 같은 방식.
+
+```json
+{"narration": "사과는 영어로 <en>Apple</en>! 따라 해 볼까요? <en>Apple!</en>"}
+```
 
 ## 장면 공통 필드
 
@@ -44,6 +55,8 @@
 
 장면 길이는 내레이션 음성 길이 + 앞뒤 여백(0.25초/0.45초)으로 자동 결정됩니다.
 
+자막 타이밍: edge-tts를 쓰면 단어별 실제 발음 시점에 맞춘다(`report.json`의 `caption_timing: word-level`). `tts_text`로 발음을 바꿔 자막과 글자가 크게 다르면 그 장면만 글자 수 비례로 나눈다(`proportional`). 그래도 대부분 자연스럽지만, 긴 숫자 발음을 `tts_text`로 바꾼 장면은 내레이션을 짧게 끊어 쓰면 싱크가 더 정확해진다.
+
 ## 장면 종류별 필드
 
 **title** — 첫 장면(훅). `kicker`(제목 위 작은 문구), `headline`, `sub`
@@ -56,7 +69,7 @@
 {"type":"bullets","headline":"바로 따라 하는 3가지","bullets":["**물 한 잔**","햇빛 2분","할 일 3개 적기"],"narration":"..."}
 ```
 
-**stat** — 큰 숫자 하나. `value`(6자 이하일 때 가장 큼), `label`
+**stat** — 큰 숫자 하나. `value`(6자 이하일 때 가장 큼), `label`, `trend`(`up`: 빨강 / `down`: 파랑, 한국 증시 관례). `kb` 테마에서는 `+`/`-` 부호로 자동 판단
 ```json
 {"type":"stat","headline":"3분기 영업이익","value":"+32%","label":"전년 대비 **역대 최대**","source":"출처: 회사 공시(2026.10.30)","narration":"..."}
 ```
