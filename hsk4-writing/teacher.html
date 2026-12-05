@@ -1,0 +1,184 @@
+<!DOCTYPE html><html lang='ko'><head><meta charset='utf-8'><title>HSK 4급 쓰기 70번 교사용 교안</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans:wght@400;700&display=swap"><style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: 'Noto Sans KR', 'Noto Sans SC', sans-serif; color: #222; font-size: 10.5pt; line-height: 1.5;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #e9e9e9; }
+.zh, .zh * { font-family: 'Noto Sans SC', 'Noto Sans KR', sans-serif; }
+.page { width: 210mm; height: 297mm; padding: 12mm 14mm 14mm; margin: 0 auto 8mm; background: #fff; position: relative;
+        overflow: hidden; page-break-after: always; break-after: page; }
+@media print { body { background: #fff; } .page { margin: 0; } }
+.top { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2.5px solid #1F3A5F;
+       padding-bottom: 2mm; margin-bottom: 4mm; }
+.top .t { font-size: 15pt; font-weight: 700; color: #1F3A5F; }
+.top .t small { font-size: 10pt; font-weight: 500; color: #C53030; margin-right: 2mm; }
+.top .name { font-size: 9.5pt; color: #555; }
+.top .name span { display: inline-block; width: 30mm; border-bottom: 1px solid #888; margin-left: 2mm; }
+.foot { position: absolute; bottom: 6mm; left: 14mm; right: 14mm; font-size: 8pt; color: #888;
+        display: flex; justify-content: space-between; border-top: 1px solid #ddd; padding-top: 1.5mm; }
+h2 { font-size: 12pt; margin: 4mm 0 2mm; color: #1F3A5F; }
+h2 .tag { display: inline-block; background: #1F3A5F; color: #fff; font-size: 9pt; padding: 0.3mm 2mm; border-radius: 2mm;
+          margin-right: 2mm; vertical-align: 1px; }
+h3 { font-size: 11pt; margin: 3mm 0 1.5mm; }
+p { margin: 1mm 0 2mm; }
+.goal { background: #FFF8E1; border-left: 4px solid #D69E2E; padding: 2mm 3mm; margin: 0 0 3mm; font-size: 10.5pt; }
+table { border-collapse: collapse; width: 100%; margin: 1mm 0 3mm; }
+th, td { border: 1px solid #bbb; padding: 1.4mm 2mm; vertical-align: top; text-align: left; }
+th { background: #EEF2F7; font-weight: 700; font-size: 9.5pt; }
+td.c, th.c { text-align: center; }
+.bank td { font-size: 9.5pt; padding: 1mm 1.6mm; }
+.py { color: #666; font-size: 8pt; display: block; line-height: 1.2; font-family: 'Noto Sans', sans-serif; }
+.ko { color: #444; font-size: 8.5pt; }
+.blk { display: inline-block; min-width: 7mm; text-align: center; font-weight: 700; border-radius: 1.5mm; padding: 0 1.5mm;
+       color: #fff; font-size: 9pt; }
+.free { --c: #2B6CB0; --b: #E6F0FA; } .why { --c: #2F855A; --b: #E6F4EA; }
+.act { --c: #C05621; --b: #FDEBD8; } .feel { --c: #6B46C1; --b: #EFE9FB; }
+.blk.free, .blk.why, .blk.act, .blk.feel { background: var(--c); }
+.card { border: 2px solid #1F3A5F; border-radius: 3mm; padding: 2mm 3mm; margin: 2mm 0 3mm; }
+.card .row { display: grid; grid-template-columns: 24mm 1fr 14mm; align-items: center; gap: 2mm; padding: 1.6mm 2mm;
+             margin: 1.2mm 0; border-radius: 2mm; background: var(--b); border-left: 5px solid var(--c); }
+.card .row .n { font-weight: 700; color: var(--c); }
+.card .row .f { font-size: 12pt; }
+.card .row .f u { text-decoration: none; display: inline-block; min-width: 9mm; border-bottom: 1.5px solid var(--c);
+                  color: var(--c); font-size: 9pt; font-family: 'Noto Sans KR', sans-serif; text-align: center; padding: 0 1mm; }
+.card .row .e { font-size: 9.5pt; color: #444; grid-column: 2 / 3; }
+.card .row .cnt { text-align: right; font-weight: 700; color: var(--c); grid-row: 1 / 3; grid-column: 3; }
+.line { border-bottom: 1px solid #999; height: 8.5mm; margin: 0 0 1mm; }
+.ans { display: flex; align-items: flex-end; gap: 2mm; margin-bottom: 2mm; }
+.ans .line { flex: 1; margin: 0; }
+.ans .cntbox { width: 16mm; height: 8mm; border: 1px solid #999; font-size: 8pt; color: #777; padding: 0.5mm 1mm;
+               text-align: right; flex: none; }
+.q { margin: 2mm 0 0.5mm; }
+.q b { color: #1F3A5F; }
+.hint { font-size: 9.5pt; color: #C05621; }
+.chunks span { display: inline-block; border: 1.2px solid #888; border-radius: 1.5mm; padding: 0.4mm 2mm; margin: 0 1mm 1mm 0;
+               background: #fafafa; }
+.grid { margin: 1mm 0 2mm; }
+.grow { display: flex; align-items: center; }
+.cell { width: 8.6mm; height: 8.6mm; border: 0.6px solid #9bb3cc; margin: 0 -0.3px -0.3px 0; position: relative; flex: none; }
+.cell.mark { outline: 2px solid #C53030; outline-offset: -2px; z-index: 1; }
+.cell.mark::after { content: attr(data-m); position: absolute; top: -3.6mm; left: 0; right: 0; text-align: center;
+                    font-size: 6.5pt; color: #C53030; font-weight: 700; }
+.rl { font-size: 7pt; color: #7a8ea3; margin-left: 1.2mm; width: 6mm; }
+.gap { height: 1.6mm; }
+.box { border: 1px solid #bbb; border-radius: 2mm; padding: 2mm 3mm; margin: 2mm 0; }
+.box.tip { background: #F7FAFC; }
+.box.warn { background: #FFF5F5; border-color: #FEB2B2; }
+.checks { list-style: none; padding: 0; margin: 1mm 0; columns: 2; column-gap: 6mm; font-size: 9.5pt; }
+.checks li { margin: 0.6mm 0; break-inside: avoid; }
+.checks li::before { content: "☐ "; font-size: 11pt; }
+.small { font-size: 9pt; color: #555; }
+.timer { float: right; border: 2px solid #C53030; color: #C53030; font-weight: 700; padding: 0.5mm 3mm; border-radius: 2mm; }
+.flow td:first-child { width: 27mm; font-weight: 700; color: #1F3A5F; }
+.flow td:nth-child(2) { width: 12mm; text-align: center; }
+.board { border: 3px solid #2F4F3F; background: #F3F7F4; border-radius: 2mm; padding: 2mm 4mm; margin: 2mm 0 3mm; font-size: 10.5pt; }
+.board .bt { font-size: 8.5pt; color: #2F4F3F; font-weight: 700; margin-bottom: 1mm; }
+.cover h1 { font-size: 18pt; color: #1F3A5F; margin: 10mm 0 2mm; }
+.cover .sub { font-size: 12pt; color: #555; margin-bottom: 6mm; }
+.ladder td { text-align: center; }
+.hl { background: #FFF3BF; }
+.card.sm .row { padding: 0.9mm 2mm; margin: 0.8mm 0; } .card.sm .row .f { font-size: 11pt; }
+.two { display: flex; gap: 3mm; } .two > table { flex: 1; }
+table.tight td, table.tight th { padding: 0.8mm 2mm; font-size: 9.5pt; }
+.say { color: #1F3A5F; }
+</style></head><body><section class='page'><div class='top'><div class='t'><small>교사용 교안</small>단원 개요</div></div>
+<div class='cover'><h1 style='margin-top:2mm'>HSK 3.0 4급 쓰기 70번 — 5블록으로 80자 쓰기</h1>
+<div class='sub'>4차시 × 50분 · 대상: 한두 문장(20~30자)을 쓰는 학생</div></div>
+<div class='goal'><b>단원 목표</b> — 4차시가 끝나면 처음 보는 '좋아하는 ○○ 소개' 주제로 12분 안에 한자 80자 이상을 쓴다.</div>
+<h2><span class='tag'>핵심 아이디어</span>새 단어가 아니라 "블록"을 하나씩 쌓는다</h2>
+<p>학생들이 지금 쓰는 20~30자는 블록 하나 분량입니다. 그래서 한 번에 80자를 요구하지 않고, 한 차시에 블록 하나씩 더합니다.
+①과 ⑤는 문제 단어만 바꾸는 <b>공짜 블록</b>(22자)이라, 학생이 "벌써 반"이라고 느끼게 하는 것이 2차시의 핵심입니다.
+모든 학생 자료에서 블록 색을 똑같이 써서 색으로 구조를 기억하게 합니다.</p>
+<div class='card sm'><div class='row free'><div class='n'>① 시작</div><div class='f zh'>我最喜欢的 <u>A</u> 是 <u>B</u>。</div><div class='cnt'>10자</div><div class='e'><span class='zh'>我最喜欢的季节是春天。</span> <span class='small'>· 문제의 주제를 그대로 씁니다</span></div></div><div class='row why'><div class='n'>② 이유</div><div class='f zh'>因为 <u>B</u> <u>특징1</u>，而且 <u>특징2</u>，我非常喜欢它。</div><div class='cnt'>21자</div><div class='e'><span class='zh'>因为春天不冷也不热，而且花很漂亮，我非常喜欢它。</span> <span class='small'>· 왜 좋은지 두 가지</span></div></div><div class='row act'><div class='n'>③ 활동</div><div class='f zh'><u>언제</u>，我常常和 <u>누구</u> 一起 <u>뭐 하다</u>，有时候还会 <u>또 뭐</u>。</div><div class='cnt'>24자</div><div class='e'><span class='zh'>每个周末，我常常和朋友一起去公园散步，有时候还会拍照。</span> <span class='small'>· 언제·누구와·무엇을</span></div></div><div class='row feel'><div class='n'>④ 느낌</div><div class='f zh'><u>뭐 하다</u> 的时候，我觉得 <u>느낌</u>，心情也特别好。</div><div class='cnt'>17자</div><div class='e'><span class='zh'>散步的时候，我觉得很放松，心情也特别好。</span> <span class='small'>· 할 때 기분</span></div></div><div class='row free'><div class='n'>⑤ 마무리</div><div class='f zh'>所以，<u>B</u> 是我最喜欢的 <u>A</u>。</div><div class='cnt'>12자</div><div class='e'><span class='zh'>所以，春天是我最喜欢的季节。</span> <span class='small'>· ①을 거꾸로 한 번 더</span></div></div></div>
+<h2><span class='tag'>글자 수 사다리</span>차시별 목표</h2>
+<table><tr><th>차시</th><th>배우는 블록</th><th>목표 글자 수</th><th>연습지</th></tr><tr><td>진단</td><td>자유 작성 3분</td><td><b>20~30자</b></td><td>표지 기록표</td></tr><tr><td>1차시</td><td><span class='blk act'>③</span> 활동 — 한 문장 늘리기</td><td><b>24자 (한 문장)</b></td><td>1차시 1~2쪽</td></tr><tr><td>2차시</td><td><span class='blk free'>①</span> <span class='blk free'>⑤</span> 공짜 블록 + <span class='blk act'>③</span></td><td><b>46자</b></td><td>2차시 1~2쪽</td></tr><tr><td>3차시</td><td><span class='blk why'>②</span> 이유 + <span class='blk feel'>④</span> 느낌 → 5블록</td><td><b>84자</b></td><td>3차시 1~3쪽</td></tr><tr><td>4차시</td><td>새 주제로 바꿔 끼우기 · 12분 실전</td><td><b>80자 이상</b></td><td>4차시 1~2쪽</td></tr></table>
+<h2><span class='tag'>운영 원칙</span>매 차시 공통</h2>
+<ul style='margin:0;padding-left:5mm'>
+<li><b>시작 5분 = 공식 받아쓰기.</b> 지난 차시까지의 블록 고정 부분을 빈칸 없이 쓰게 합니다. 외우는 것이 가장 큰 무기입니다.</li>
+<li><b>항상 글자 수를 센다.</b> 한자만 셉니다(문장부호 제외). 3.0 채점 기준이 아직 공개되지 않아, 5블록을 모두 써서 80자를 넉넉히 넘기게 합니다(84~90자).</li>
+<li><b>칭찬 기준은 "지난번보다 몇 자 늘었나".</b> 성장 기록표를 매 차시 채웁니다.</li>
+<li>B(학생의 답)는 자유롭게 고르게 하되, 단어 은행 밖의 어려운 단어는 쓰지 않게 합니다.</li></ul>
+<div class='foot'><span>HSK 3.0 4급 쓰기 70번 · 5블록으로 80자 쓰기</span><span>교안 1</span></div></section><section class='page'><div class='top'><div class='t'><small>교사용 교안</small>1차시 · ③ 활동 블록 — 한 문장을 길게</div></div>
+<div class='goal'><b>목표</b> — <span class='zh'>我去公园。</span>(4자)을 공식에 넣어 24자 문장으로 늘린다. &nbsp; <b>준비물</b> — 학생용 표지·1차시 연습지, 타이머</div>
+<table class='flow'><tr><th>단계</th><th class='c'>시간</th><th>진행 (<span class='say'>파란 글씨</span>는 교사 발문)</th></tr><tr><td>진단 쓰기</td><td>5분</td><td><span class='say'>"가장 좋아하는 계절을 중국어로 3분 동안 써 보세요."</span> 다 쓰면 한자 수를 세어 표지 기록표 '첫날'에 적게 한다. 대부분 20~30자가 나온다.</td></tr><tr><td>늘리기 시범</td><td>10분</td><td>칠판에 <span class='zh'>我去公园。</span> → 질문 4개를 하나씩 던지며 덩어리를 붙인다(아래 판서). <span class='say'>"4자가 24자가 됐어요. 새 단어는 하나도 없죠?"</span></td></tr><tr><td>공식·단어 은행</td><td>5분</td><td>연습지 1쪽 ③ 공식 확인. 단어 은행을 함께 읽고(병음), 뜻을 묻는다.</td></tr><tr><td>연습 A 어순</td><td>8분</td><td>덩어리 순서 맞추기 3문항. 짝과 답 비교 후 한 명씩 읽기. 어순: 언제 → 我常常 → 和 ○ 一起 → 동사.</td></tr><tr><td>연습 B 늘리기</td><td>12분</td><td>힌트 단어로 4문항. 오른쪽 칸에 글자 수. <span class='say'>"24자 넘은 사람 손!"</span></td></tr><tr><td>연습 C 내 문장</td><td>7분</td><td>자기 계절에 하는 일을 원고지에. 빨간 칸(24자)까지 오면 성공.</td></tr><tr><td>정리</td><td>3분</td><td>가장 긴 문장 두세 개 발표. 기록표 1차시 칸 기록. 숙제 안내.</td></tr></table>
+<div class='board'><div class='bt'>판서 예시 — 질문 하나에 덩어리 하나</div><div class='zh'>
+我去公园。 <span class='small'>(4자)</span><br>
+→ <b>每个周末</b>，我去公园。 <span class='small'>← 언제? (8자)</span><br>
+→ 每个周末，<b>我常常和朋友一起</b>去公园。 <span class='small'>← 누구와? (15자)</span><br>
+→ 每个周末，我常常和朋友一起去公园<b>散步</b>。 <span class='small'>← 가서 뭐 해? (17자)</span><br>
+→ 每个周末，我常常和朋友一起去公园散步，<b>有时候还会拍照</b>。 <span class='small'>← 또 뭐 해? (24자)</span></div></div>
+<h3>자주 나오는 오류와 지도</h3>
+<table><tr><th>학생 답</th><th>고칠 점</th></tr>
+<tr><td class='zh'>常常我和朋友一起…</td><td>常常은 주어 뒤: <span class='zh'>我常常和…</span></td></tr>
+<tr><td class='zh'>我和朋友去公园一起散步</td><td>一起는 동사 바로 앞: <span class='zh'>和朋友一起去…</span></td></tr>
+<tr><td class='zh'>我散步在公园</td><td>장소는 동사 앞: <span class='zh'>在公园散步 / 去公园散步</span></td></tr>
+<tr><td class='zh'>有时候还会 + (빈칸)</td><td>还会 뒤에는 반드시 동사: <span class='zh'>拍照, 去爬山</span></td></tr></table>
+<p class='small'><b>숙제</b> — 연습 B 네 문장 낭독·두 번 쓰기, ③ 공식 암기.</p>
+<div class='foot'><span>HSK 3.0 4급 쓰기 70번 · 5블록으로 80자 쓰기</span><span>교안 2</span></div></section><section class='page'><div class='top'><div class='t'><small>교사용 교안</small>2차시 · ① ⑤ 공짜 블록</div></div>
+<div class='goal'><b>목표</b> — 문제 문장에서 A를 찾아 ①⑤(공짜 22자)를 쓰고, ①+③+⑤ = 46자 글을 완성한다.</div>
+<table class='flow'><tr><th>단계</th><th class='c'>시간</th><th>진행 (<span class='say'>파란 글씨</span>는 교사 발문)</th></tr><tr><td>숙제 확인·받아쓰기</td><td>5분</td><td>③ 공식 받아쓰기: <span class='zh'>___，我常常和___一起___，有时候还会___。</span></td></tr><tr><td>공짜 블록 설명</td><td>8분</td><td>문제 문장에 밑줄 긋기 → A 찾기 (판서). ①과 ⑤가 같은 색인 이유: <span class='say'>"A와 B 자리만 바꾸면 끝."</span></td></tr><tr><td>연습 A</td><td>12분</td><td>6개 주제로 ①⑤ 쓰기. 첫 줄은 함께. 과일·색깔은 ①⑤만 연습하는 용도.</td></tr><tr><td>연습 B</td><td>13분</td><td>계절 글 ①→③→⑤ 순서로 원고지에. 빨간 칸(40자)을 넘기면 성공. 대부분 46자 안팎.</td></tr><tr><td>연습 C</td><td>8분</td><td>음식 주제(A = 菜)로 같은 작업. 끝나지 않으면 숙제.</td></tr><tr><td>정리</td><td>4분</td><td><span class='say'>"첫날 몇 자였죠? 오늘은?"</span> 기록표 2차시 칸 기록.</td></tr></table>
+<div class='board'><div class='bt'>판서 예시 — 문제 안에 답이 있다</div>
+당신이 가장 좋아하는 <b>계절</b>을 소개하세요. &nbsp;→ A = <span class='zh'>季节</span>, B = <span class='zh'>春天</span> (내가 고름)<br>
+<span class='zh'><span class='blk free'>①</span> 我最喜欢的<b>季节</b>是<b>春天</b>。 (10자)</span><br>
+<span class='zh'><span class='blk free'>⑤</span> 所以，<b>春天</b>是我最喜欢的<b>季节</b>。 (12자)</span><br>
+<span class='say'>→ "문제만 보고도 22자! 지난 시간 ③ 문장(24자)을 가운데 넣으면 벌써 46자예요."</span></div>
+<h3>자주 나오는 오류와 지도</h3>
+<table><tr><th>학생 답</th><th>고칠 점</th></tr>
+<tr><td class='zh'>我最喜欢季节是春天。</td><td>的 빠짐: <span class='zh'>我最喜欢<b>的</b>季节</span></td></tr>
+<tr><td class='zh'>所以，我最喜欢的春天是季节。</td><td>⑤는 B가 앞: <span class='zh'>所以，春天是我最喜欢的季节。</span></td></tr>
+<tr><td>A를 한국어 그대로 찾지 못함</td><td>A 단어 은행(季节·菜·运动·地方·节日·水果·颜色)을 표로 외우게 한다</td></tr></table>
+<p class='small'><b>숙제</b> — ①③⑤ 고정 부분 암기. 연습 C(음식) 마무리.</p>
+<div class='foot'><span>HSK 3.0 4급 쓰기 70번 · 5블록으로 80자 쓰기</span><span>교안 3</span></div></section><section class='page'><div class='top'><div class='t'><small>교사용 교안</small>3차시 · ② 이유 + ④ 느낌 → 80자 돌파</div></div>
+<div class='goal'><b>목표</b> — ②(약 21자)와 ④(약 17자)를 더해 5블록 84자 글을 처음으로 완성한다.</div>
+<table class='flow'><tr><th>단계</th><th class='c'>시간</th><th>진행 (<span class='say'>파란 글씨</span>는 교사 발문)</th></tr><tr><td>받아쓰기</td><td>5분</td><td>①③⑤ 공식 받아쓰기.</td></tr><tr><td>② 이유</td><td>12분</td><td>판서 → 특징 은행 함께 읽기 → 연습 A 4문항. <span class='say'>"좋은 점 두 개, 而且로 연결!"</span></td></tr><tr><td>④ 느낌</td><td>8분</td><td>③의 동작을 가져와 的时候 앞에 놓기 → 느낌 은행 → 연습 B 4문항.</td></tr><tr><td>5블록 완성</td><td>18분</td><td>연습지 2쪽 표에 블록별로 쓰고 자 수 → 원고지에 이어 쓰기. 빨간 칸(80자) 통과 확인.</td></tr><tr><td>정리</td><td>7분</td><td>80자 넘은 학생 박수. 전원 기록표 기록. 아직 못 넘은 학생은 어느 블록이 빠졌는지 함께 확인.</td></tr></table>
+<div class='board'><div class='bt'>판서 예시 — 두 블록 공식</div><div class='zh'>
+<span class='blk why'>②</span> 因为 <b>B</b> + 특징1，而且 + 특징2，我非常喜欢它。<br>
+&nbsp;&nbsp;&nbsp;因为春天不冷也不热，而且花很漂亮，我非常喜欢它。 <span class='small'>(21자)</span><br>
+<span class='blk feel'>④</span> <b>동작</b>的时候，我觉得 + 느낌，心情也特别好。<br>
+&nbsp;&nbsp;&nbsp;散步的时候，我觉得很放松，心情也特别好。 <span class='small'>(17자)</span></div>
+<span class='say'>④의 동작은 ③에서 쓴 동작을 그대로 가져온다 → 새로 생각할 것이 없다.</span></div>
+<h3>자주 나오는 오류와 지도</h3>
+<table><tr><th>학생 답</th><th>고칠 점</th></tr>
+<tr><td class='zh'>因为春天漂亮…</td><td>형용사 앞 很: <span class='zh'>花很漂亮</span> (특징 은행 그대로 쓰게)</td></tr>
+<tr><td class='zh'>我非常喜欢他。</td><td>사물은 它(tā). 사람이 아니면 他 ✗</td></tr>
+<tr><td class='zh'>的时候散步，…</td><td>동작이 的时候 앞: <span class='zh'>散步的时候</span></td></tr>
+<tr><td>②를 한 가지 특징으로만 씀</td><td>而且 + 두 번째 특징까지 써야 글자 수가 확보됨</td></tr></table>
+<p class='small'><b>숙제</b> — 계절 글 세 번 낭독, 5블록 고정 부분 암기. <b>심화</b>(빠른 학생): ③ 뒤에 <span class='zh'>春天的时候，公园里有很多花，非常漂亮。</span> 같은 묘사 한 문장 추가.</p>
+<div class='foot'><span>HSK 3.0 4급 쓰기 70번 · 5블록으로 80자 쓰기</span><span>교안 4</span></div></section><section class='page'><div class='top'><div class='t'><small>교사용 교안</small>4차시 · 주제 바꿔 끼우기 + 12분 실전</div></div>
+<div class='goal'><b>목표</b> — 처음 보는 주제로 메모 2분 + 쓰기 10분 안에 80자 이상을 쓴다.</div>
+<table class='flow'><tr><th>단계</th><th class='c'>시간</th><th>진행 (<span class='say'>파란 글씨</span>는 교사 발문)</th></tr><tr><td>받아쓰기</td><td>5분</td><td>5블록 고정 부분 전체 받아쓰기 (보지 않고).</td></tr><tr><td>바꿔 끼우기 시범</td><td>8분</td><td>계절 답안을 장소 답안으로 바꾸며 바뀐 단어에만 동그라미 (판서).</td></tr><tr><td>실전 1</td><td>14분</td><td>주제 선택 → 메모 2분(단어만) → 원고지 10분. 교사가 시간을 큰 소리로 알림: <span class='say'>"5분 남았어요, ④까지 왔나요?"</span></td></tr><tr><td>짝 채점</td><td>10분</td><td>아래 방법대로 짝과 교환해 채점.</td></tr><tr><td>피드백·정리</td><td>13분</td><td>공통 오류 피드백 → 잘 쓴 글 한 편 낭독 → 성장 기록표(첫날 vs 오늘) 비교 → 실전 2 숙제 안내.</td></tr></table>
+<div class='board'><div class='bt'>판서 예시 — 계절 → 장소, 바뀌는 곳은 단어뿐</div><div class='zh'>
+我最喜欢的<b>季节</b>是<b>春天</b>。 → 我最喜欢的<b>地方</b>是<b>咖啡馆</b>。<br>
+因为<b>春天不冷也不热</b>，而且<b>花很漂亮</b>… → 因为<b>咖啡馆很安静</b>，而且<b>咖啡很好喝</b>…<br>
+…一起<b>去公园散步</b>，有时候还会<b>拍照</b>。 → …一起<b>去咖啡馆聊天</b>，有时候还会<b>看书</b>。</div></div>
+<h3>짝 채점 방법</h3>
+<p>교환 → 한자 수 세기(연필로 10자마다 점) → 체크리스트 8개 표시 → 글쓴이에게 돌려주며 고칠 곳 한 가지만 말하기.
+교사는 공통 오류 2~3개만 칠판에 모아 마지막에 짚습니다.</p>
+<div class='box warn'><b>시험 형식에 따라 연습 방법을 나눕니다.</b> IBT(컴퓨터)는 병음으로 입력해 한자를 고르므로, 4차시 숙제를 중국어 입력기로 타이핑해 보게 합니다(ü는 v). PBT(종이)는 원고지 손글씨 그대로 연습합니다. 학생별 접수 형식을 미리 확인하세요.</div>
+<p class='small'><b>숙제</b> — 실전 2를 집에서 타이머 12분으로. 다음 단원 예고: '경험 쓰기'(去年…，我…了).</p>
+<div class='foot'><span>HSK 3.0 4급 쓰기 70번 · 5블록으로 80자 쓰기</span><span>교안 5</span></div></section><section class='page'><div class='top'><div class='t'><small>교사용 교안</small>정답 예시 — 연습 문제</div></div>
+<p class='small'>②④는 학생이 고른 특징·느낌에 따라 답이 달라집니다. 아래는 예시입니다. 글자 수는 한자만 센 수입니다.</p>
+<h3>1차시 연습 A — 어순</h3><table class='tight'><tr><th class='c' style='width:8mm'>번</th><th>예시 답</th><th class='c' style='width:12mm'>자</th></tr><tr><td class='c'>1</td><td class='zh'>每个周末，我常常和朋友一起去公园散步。</td><td class='c'>17</td></tr><tr><td class='c'>2</td><td class='zh'>有时间的时候，我常常和同学一起去图书馆看书。</td><td class='c'>20</td></tr><tr><td class='c'>3</td><td class='zh'>放假的时候，我常常和家人一起在家看电影，有时候还会吃东西。</td><td class='c'>26</td></tr></table>
+<h3>1차시 연습 B — 문장 늘리기</h3><table class='tight'><tr><th class='c' style='width:8mm'>번</th><th>예시 답</th><th class='c' style='width:12mm'>자</th></tr><tr><td class='c'>1</td><td class='zh'>每个周末，我常常和朋友一起去公园散步，有时候还会拍照。</td><td class='c'>24</td></tr><tr><td class='c'>2</td><td class='zh'>放假的时候，我常常和家人一起在家看电影，有时候还会吃东西。</td><td class='c'>26</td></tr><tr><td class='c'>3</td><td class='zh'>每个周末，我常常和妈妈一起去饭馆吃饭，有时候还会喝咖啡。</td><td class='c'>25</td></tr><tr><td class='c'>4</td><td class='zh'>每天下班以后，我常常和同事一起去公园跑步，有时候还会去爬山。</td><td class='c'>27</td></tr></table>
+<h3>2차시 연습 A — ① ⑤</h3>
+<table class='tight'><tr><th>A</th><th>① 예시</th><th>⑤ 예시</th></tr>
+<tr><td class='zh'>菜</td><td class='zh'>我最喜欢的菜是饺子。</td><td class='zh'>所以，饺子是我最喜欢的菜。</td></tr>
+<tr><td class='zh'>运动</td><td class='zh'>我最喜欢的运动是跑步。</td><td class='zh'>所以，跑步是我最喜欢的运动。</td></tr>
+<tr><td class='zh'>地方</td><td class='zh'>我最喜欢的地方是咖啡馆。</td><td class='zh'>所以，咖啡馆是我最喜欢的地方。</td></tr>
+<tr><td class='zh'>水果</td><td class='zh'>我最喜欢的水果是苹果。</td><td class='zh'>所以，苹果是我最喜欢的水果。</td></tr>
+<tr><td class='zh'>颜色</td><td class='zh'>我最喜欢的颜色是蓝色。</td><td class='zh'>所以，蓝色是我最喜欢的颜色。</td></tr></table>
+<h3>3차시 연습 A — ② 이유</h3><table class='tight'><tr><th class='c' style='width:8mm'>번</th><th>예시 답</th><th class='c' style='width:12mm'>자</th></tr><tr><td class='c'>1</td><td class='zh'>因为春天不冷也不热，而且花很漂亮，我非常喜欢它。</td><td class='c'>21</td></tr><tr><td class='c'>2</td><td class='zh'>因为饺子又好吃又方便，而且做起来不难，我非常喜欢它。</td><td class='c'>23</td></tr><tr><td class='c'>3</td><td class='zh'>因为跑步很简单，而且对身体很好，我非常喜欢它。</td><td class='c'>20</td></tr><tr><td class='c'>4</td><td class='zh'>因为咖啡馆很安静，而且咖啡很好喝，我非常喜欢它。</td><td class='c'>21</td></tr></table>
+<h3>3차시 연습 B — ④ 느낌</h3><table class='tight'><tr><th class='c' style='width:8mm'>번</th><th>예시 답</th><th class='c' style='width:12mm'>자</th></tr><tr><td class='c'>1</td><td class='zh'>散步的时候，我觉得很放松，心情也特别好。</td><td class='c'>17</td></tr><tr><td class='c'>2</td><td class='zh'>吃饺子的时候，我觉得很幸福，心情也特别好。</td><td class='c'>18</td></tr><tr><td class='c'>3</td><td class='zh'>跑步的时候，我觉得很开心，心情也特别好。</td><td class='c'>17</td></tr><tr><td class='c'>4</td><td class='zh'>聊天的时候，我觉得很放松，心情也特别好。</td><td class='c'>17</td></tr></table>
+<div class='foot'><span>HSK 3.0 4급 쓰기 70번 · 5블록으로 80자 쓰기</span><span>교안 6</span></div></section><section class='page'><div class='top'><div class='t'><small>교사용 교안</small>5블록 모범답안 — 주제별</div></div>
+<p>모두 같은 5블록 공식에 단어만 바꾼 답안입니다. 블록 색은 학생 자료와 같습니다. 3차시 연습 C와 4차시 실전의 채점 기준으로 씁니다.</p>
+<table><tr><th style='width:26mm'>주제</th><th>답안 (<span class='blk free'>①</span> <span class='blk why'>②</span> <span class='blk act'>③</span> <span class='blk feel'>④</span> <span class='blk free'>⑤</span>)</th><th class='c' style='width:12mm'>자</th></tr><tr><td>가장 좋아하는 계절</td><td class='zh'><span style='background:var(--b)' class='free'>我最喜欢的季节是春天。</span><span style='background:var(--b)' class='why'>因为春天不冷也不热，而且花很漂亮，我非常喜欢它。</span><span style='background:var(--b)' class='act'>每个周末，我常常和朋友一起去公园散步，有时候还会拍照。</span><span style='background:var(--b)' class='feel'>散步的时候，我觉得很放松，心情也特别好。</span><span style='background:var(--b)' class='free'>所以，春天是我最喜欢的季节。</span></td><td class='c'><b>84</b></td></tr><tr><td>가장 좋아하는 음식</td><td class='zh'><span style='background:var(--b)' class='free'>我最喜欢的菜是饺子。</span><span style='background:var(--b)' class='why'>因为饺子又好吃又方便，而且做起来不难，我非常喜欢它。</span><span style='background:var(--b)' class='act'>每个周末，我常常和妈妈一起在家包饺子，有时候还会请朋友来吃。</span><span style='background:var(--b)' class='feel'>吃饺子的时候，我觉得很幸福，心情也特别好。</span><span style='background:var(--b)' class='free'>所以，饺子是我最喜欢的菜。</span></td><td class='c'><b>88</b></td></tr><tr><td>가장 좋아하는 운동</td><td class='zh'><span style='background:var(--b)' class='free'>我最喜欢的运动是跑步。</span><span style='background:var(--b)' class='why'>因为跑步很简单，而且对身体很好，我非常喜欢它。</span><span style='background:var(--b)' class='act'>每天下班以后，我常常和同事一起去公园跑步，有时候还会去爬山。</span><span style='background:var(--b)' class='feel'>跑步的时候，我觉得很放松，心情也特别好。</span><span style='background:var(--b)' class='free'>所以，跑步是我最喜欢的运动。</span></td><td class='c'><b>86</b></td></tr><tr><td>가장 좋아하는 장소</td><td class='zh'><span style='background:var(--b)' class='free'>我最喜欢的地方是咖啡馆。</span><span style='background:var(--b)' class='why'>因为咖啡馆很安静，而且咖啡很好喝，我非常喜欢它。</span><span style='background:var(--b)' class='act'>每个周末，我常常和朋友一起去咖啡馆聊天，有时候还会看书。</span><span style='background:var(--b)' class='feel'>聊天的时候，我觉得很放松，心情也特别好。</span><span style='background:var(--b)' class='free'>所以，咖啡馆是我最喜欢的地方。</span></td><td class='c'><b>87</b></td></tr><tr><td>가장 좋아하는 명절</td><td class='zh'><span style='background:var(--b)' class='free'>我最喜欢的节日是春节。</span><span style='background:var(--b)' class='why'>因为春节可以休息，而且有很多好吃的，我非常喜欢它。</span><span style='background:var(--b)' class='act'>放假的时候，我常常和家人一起包饺子，有时候还会去看电影。</span><span style='background:var(--b)' class='feel'>和家人在一起的时候，我觉得很幸福，心情也特别好。</span><span style='background:var(--b)' class='free'>所以，春节是我最喜欢的节日。</span></td><td class='c'><b>90</b></td></tr></table>
+<h2><span class='tag'>간이 채점표</span>짝 채점·교사 확인용</h2>
+<table><tr><th>항목</th><th>기준</th><th class='c'>점</th></tr>
+<tr><td>분량</td><td>한자 80자 이상 2 · 60~79자 1 · 59자 이하 0</td><td class='c'>/2</td></tr>
+<tr><td>주제</td><td>①에 문제의 A가 있고 ⑤로 마무리 2 · 둘 중 하나 1</td><td class='c'>/2</td></tr>
+<tr><td>구조</td><td>5블록 모두 있음 2 · 3~4블록 1</td><td class='c'>/2</td></tr>
+<tr><td>문법</td><td>체크리스트 오류 0~1개 2 · 2~3개 1 · 4개 이상 0</td><td class='c'>/2</td></tr>
+<tr><td>시간</td><td>12분 안에 완성 2 · 15분 안에 1</td><td class='c'>/2</td></tr></table>
+<p class='small'>HSK 3.0 4급 쓰기의 공식 채점 기준과, 글자 수에 문장부호가 들어가는지는 2026년 12월 5일 현재 공개되지 않았습니다.
+이 채점표는 수업용 기준이며, 공식 기준이 발표되면 분량·항목을 맞춰 고칩니다.</p>
+<div class='foot'><span>HSK 3.0 4급 쓰기 70번 · 5블록으로 80자 쓰기</span><span>교안 7</span></div></section></body></html>
