@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: earnings-summary-shorts
+expected_outcome: |
+  A vertical narrated mp4 of about 25-40 seconds in the KB research style (yellow #F2A900 / dark grey / beige) that shows only the figures given, cites the company disclosure as the source, and ends with an investment disclaimer.
