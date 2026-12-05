@@ -1,14 +1,20 @@
-// HTML → PDF. 사용법: node render.js [미리보기 폴더]
+// HTML → PDF. 사용법: node render.js [easy] [미리보기 폴더]
 const { chromium } = require('playwright');
 const path = require('path');
 
-const files = [
-  ['student.html', 'HSK4_쓰기70번_학생용_연습지.pdf'],
-  ['teacher.html', 'HSK4_쓰기70번_교사용_교안.pdf'],
-];
+const easy = process.argv[2] === 'easy';
+const files = easy
+  ? [
+      ['easy_student.html', 'HSK4_쓰기70번_쉬운버전_학생용.pdf'],
+      ['easy_teacher.html', 'HSK4_쓰기70번_쉬운버전_교사용.pdf'],
+    ]
+  : [
+      ['student.html', 'HSK4_쓰기70번_학생용_연습지.pdf'],
+      ['teacher.html', 'HSK4_쓰기70번_교사용_교안.pdf'],
+    ];
 
 (async () => {
-  const shots = process.argv[2];
+  const shots = easy ? process.argv[3] : process.argv[2];
   const browser = await chromium.launch();
   for (const [html, pdf] of files) {
     const pg = await browser.newPage({ viewport: { width: 794, height: 1123 } });
