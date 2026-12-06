@@ -169,58 +169,49 @@ def hex_rgb(h, a=255):
 
 
 def wrap_rich(segments, fnt, max_w):
-    """Greedy wrap of rich segments. Breaks at spaces; breaks inside a word only if it is too long."""
-    tokens = []  # (text, hl) where text may be ' '
+    """Greedy wrap of rich segments. Breaks only at spaces, so '**휴식공간**에서' stays one word;
+    a word wider than the line is broken by characters."""
+    words, cur = [], []          # word = list of (text, hl) pieces with no space between them
     for txt, hl in segments:
         for piece in re.split(r"(\s+)", txt):
             if piece == "":
                 continue
             if piece.isspace():
+                if cur:
+                    words.append(cur); cur = []
                 if "\n" in piece:
-                    tokens.append(("\n", hl))
-                else:
-                    tokens.append((" ", hl))
+                    words.extend([[("\n", hl)]] * piece.count("\n"))
             else:
-                tokens.append((piece, hl))
-    lines, cur, cur_w = [], [], 0.0
-    space_w = fnt.getlength(" ")
-
-    def flush():
-        nonlocal cur, cur_w
-        while cur and cur[-1][0] == " ":
-            cur.pop()
-        lines.append(cur)
-        cur, cur_w = [], 0.0
-
-    for txt, hl in tokens:
-        if txt == "\n":
-            flush()
-            continue
-        if txt == " ":
-            if cur:
-                cur.append((" ", hl))
-                cur_w += space_w
-            continue
-        w = fnt.getlength(txt)
-        if cur_w + w <= max_w:
-            cur.append((txt, hl))
-            cur_w += w
-            continue
-        if cur:
-            flush()
-        if w <= max_w:
-            cur.append((txt, hl)); cur_w = w
-            continue
-        # very long word: hard break by characters
-        buf = ""
-        for ch in txt:
-            if fnt.getlength(buf + ch) > max_w and buf:
-                cur.append((buf, hl)); flush(); buf = ""
-            buf += ch
-        if buf:
-            cur.append((buf, hl)); cur_w = fnt.getlength(buf)
+                cur.append((piece, hl))
     if cur:
-        flush()
+        words.append(cur)
+
+    lines, line, line_w = [], [], 0.0
+    space_w = fnt.getlength(" ")
+    for wd in words:
+        if wd[0][0] == "\n":
+            lines.append(line); line, line_w = [], 0.0
+            continue
+        w = sum(fnt.getlength(t) for t, _ in wd)
+        gap = space_w if line else 0.0
+        if line_w + gap + w <= max_w:
+            if line:
+                line.append((" ", wd[0][1]))
+            line.extend(wd); line_w += gap + w
+            continue
+        if line:
+            lines.append(line); line, line_w = [], 0.0
+        if w <= max_w:
+            line, line_w = list(wd), w
+            continue
+        for t, hl in wd:  # very long word: hard break by characters
+            for ch in t:
+                cw = fnt.getlength(ch)
+                if line_w + cw > max_w and line:
+                    lines.append(line); line, line_w = [], 0.0
+                line.append((ch, hl)); line_w += cw
+    if line:
+        lines.append(line)
     return [l for l in lines if l]
 
 
@@ -536,12 +527,16 @@ def render_background(scene, theme, base_dir):
     p = resolve(bg_path, base_dir)
     if p:
         img = cover(Image.open(p), W, H)
-        # darken so text stays readable
+        # Keep photos bright: shade the top (headline zone) and bottom, leave the middle light.
+        # "dim" (0..1, default 0.25) adds an even darkening on top, e.g. 0.5 for text-heavy scenes.
+        dim = float(scene.get("dim", 0.25))
         shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(shade)
         for y in range(H):
-            a = int(90 + 110 * (abs(y - H * 0.5) / (H * 0.5)) ** 1.5)
-            d.line([(0, y), (W, y)], fill=(0, 0, 0, min(a, 200)))
+            top = max(0.0, 1 - y / 760) ** 1.6 * 170          # headline area
+            bot = max(0.0, (y - 1150) / 770) ** 1.4 * 150     # caption / platform UI area
+            a = int(min(225, 255 * dim + top + bot))
+            d.line([(0, y), (W, y)], fill=(0, 0, 0, a))
         img = Image.alpha_composite(img.convert("RGBA"), shade).convert("RGB")
         return img, True
     return gradient(*theme["bg"]), False
