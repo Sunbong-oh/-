@@ -47,16 +47,16 @@ THEMES = {
     "dark":   dict(bg=("#12141A", "#1F2433"), text="#FFFFFF", sub="#C9CED8", accent="#FFD54A",
                    card="#262B3A", muted="#8A90A0", accent_text="#12141A"),
     "light":  dict(bg=("#F8F7F4", "#ECEAE4"), text="#1A1A1A", sub="#4A4A4A", accent="#FF5A36",
-                   card="#FFFFFF", muted="#8A8A8A", accent_text="#FFFFFF"),
+                   card="#FFFFFF", muted="#6E6E6E", accent_text="#FFFFFF", accent_ink="#D63A16"),
     "kb":     dict(bg=("#FAF8F3", "#F3EFE4"), text="#3D3A35", sub="#5E5A53", accent="#F2A900",
                    card="#FFFFFF", muted="#8C877D", accent_text="#3D3A35", band="#3D3A35",
-                   up="#D7263D", down="#1F5FCC", finance=True),
+                   up="#D7263D", down="#1F5FCC", finance=True, accent_ink="#9A6A00", marker=True),
     "navy":   dict(bg=("#0B1F3A", "#14305A"), text="#FFFFFF", sub="#C5D3E8", accent="#4FC3F7",
                    card="#1B3A66", muted="#8FA6C6", accent_text="#0B1F3A"),
     "pastel": dict(bg=("#FFF1F5", "#F1E8FF"), text="#4A2C5A", sub="#6E5480", accent="#FF6FA5",
-                   card="#FFFFFF", muted="#9C86AA", accent_text="#FFFFFF"),
+                   card="#FFFFFF", muted="#7D6890", accent_text="#3A1D48", accent_ink="#C81E63"),
     "mint":   dict(bg=("#EFFAF6", "#DDF3EC"), text="#163B33", sub="#3E5F57", accent="#14A37F",
-                   card="#FFFFFF", muted="#7C9A92", accent_text="#FFFFFF"),
+                   card="#FFFFFF", muted="#5E7A72", accent_text="#FFFFFF", accent_ink="#0B7A5E"),
 }
 
 # --------------------------------------------------------------------------- fonts
@@ -927,6 +927,7 @@ def main():
                     "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(final)])
 
     report = {
+        "renderer": "make_video",
         "video": None if args.frames_only else str(out / "video.mp4"),
         "duration_sec": round(total, 2),
         "tts_engine": tts.used or "none (silent, captions only)",
